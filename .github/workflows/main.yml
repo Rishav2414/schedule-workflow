@@ -1,0 +1,13 @@
+name: Schedule workflow
+
+on:
+  schedule:
+    # cron: "minutes,hours,date,month,week" --> time based job schedule used in Automation. cron (command run ON)
+    - cron: "0 0 * * *"  # job will execute 0: minutes, 0: hours(12 AM), date,month,week=*(not schedule) --> daily 12 AM job will trigger automatically
+jobs: #jobs wants to execute
+  run-script: #script run
+    runs-on: ubuntu-latest #conatiner defined
+
+    steps:
+      - name: print Message  #tasks define
+        run: echo "Schedule workflow job"
